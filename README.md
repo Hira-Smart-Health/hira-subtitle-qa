@@ -1,8 +1,19 @@
-# Hira Subtitle QA · 0.1
+# Hira Subtitle QA · v0.1.0
+
+[اجرای آنلاین / Try the demo](https://hira-smart-health.github.io/hira-subtitle-qa/) · [نسخهٔ انتشار / Release](https://github.com/Hira-Smart-Health/hira-subtitle-qa/releases/tag/v0.1.0)
 
 ## فارسی
 
 هیرا به تولیدکنندهٔ محتوای فارسی کمک می‌کند زمان‌بندی و خوانایی زیرنویس را پیش از انتشار ویدیو بررسی کند. یک فایل `SRT` را انتخاب کنید یا روی «باز کردن نمونهٔ ساختگی» بزنید. هر کپشن با شماره، زمان‌بندی اصلی، متن اصلی و پیش‌نمایش راست‌به‌چپ نمایش داده می‌شود. در نمونه، کپشن‌های ۲ و ۳ هم‌پوشانی دارند و کپشن ۲ حاوی عدد، پرانتز و URL است.
+
+### شروع سریع، بدون نصب
+
+1. [دموی آنلاین](https://hira-smart-health.github.io/hira-subtitle-qa/) را باز کنید. برای دیدن یک گزارش آماده، «باز کردن نمونهٔ ساختگی» را بزنید. برای بررسی زیرنویس خودتان، «انتخاب فایل» را بزنید یا یک فایل SRT با کدگذاری UTF-8 روی کادر رها کنید.
+2. از **خطاها** شروع کنید. در نمونه، کپشن‌های ۲ و ۳ هم‌پوشانی دارند. شماره و زمانِ هر کپشن را با فایل خودتان در ویرایشگر مقایسه کنید.
+3. **هشدارها** و پیش‌نمایش راست‌به‌چپ را برای خوانایی مرور کنید. ترکیب فارسی و انگلیسی یا نیم‌فاصله به‌تنهایی خطا نیست.
+4. اصلاح را در ویرایشگر زیرنویس خودتان انجام دهید و فایل را دوباره بررسی کنید. «پاک کردن گزارش» فقط نتیجه را از تب پاک می‌کند، نه فایل اصلی را.
+
+فایل در همان تب بررسی می‌شود. نیازی به ثبت‌نام یا ارسال فایل به سرور نیست.
 
 ### اجرا و آزمون روی دستگاه خودتان
 
@@ -22,7 +33,7 @@ npx playwright install chromium
 npm test
 ```
 
-`npm run test:unit` آزمون‌های پارسر را جداگانه اجرا می‌کند. برای استفاده از Chromium نصب‌شده، متغیر `PLAYWRIGHT_CHROMIUM_EXECUTABLE` را روی مسیر فایل اجرایی آن تنظیم کنید. فایل واقعی هیرا را پیش از انتشار با نسخهٔ محلی در مرورگر دستگاه خودتان بررسی کنید.
+`npm run test:unit` آزمون‌های پارسر را جداگانه اجرا می‌کند. برای استفاده از Chromium نصب‌شده، متغیر `PLAYWRIGHT_CHROMIUM_EXECUTABLE` را روی مسیر فایل اجرایی آن تنظیم کنید.
 
 ### موارد بازبینی و محدودیت‌ها
 
@@ -36,11 +47,18 @@ npm test
 
 ### تنظیمات Pages
 
-فرمان ساخت `npm run build` و پوشهٔ خروجی `dist/` است. مسیرهای نسبی Vite برای میزبانی در زیرمسیر یک پروژه هم کار می‌کنند. فایل `.nojekyll` در خروجی قرار می‌گیرد تا GitHub Pages آن را مستقیم سرو کند. انتشار به‌صورت دستی و جدا از ساخت انجام می‌شود.
+فرمان ساخت `npm run build` و پوشهٔ خروجی `dist/` است. مسیرهای نسبی Vite برای میزبانی در زیرمسیر یک پروژه هم کار می‌کنند. فایل `.nojekyll` در خروجی قرار می‌گیرد تا GitHub Pages آن را مستقیم سرو کند. گردش GitHub Actions خروجی را از شاخهٔ main منتشر می‌کند.
 
 ## English
 
 Hira checks Persian subtitles for timing and readability before video release. Open one `SRT` file or load the built-in synthetic demo. The report shows each cue number, literal time range, original text, and an RTL preview. In the demo, cues 2 and 3 overlap, and cue 2 contains digits, parentheses, and a URL.
+
+### Quick start, no installation
+
+1. Open the [live demo](https://hira-smart-health.github.io/hira-subtitle-qa/) and load the built-in sample, or choose or drop one UTF-8 SRT file.
+2. Review errors first. In the sample, cues 2 and 3 overlap. Match the cue numbers and time ranges against your editor.
+3. Review warnings and the RTL preview for readability. Mixed scripts and Persian half-spaces are review notes, not automatic errors.
+4. Make any edits in your own subtitle editor and reopen the file to check again. Clearing the report does not change the source file.
 
 ### Run and test locally
 
@@ -60,7 +78,7 @@ npx playwright install chromium
 npm test
 ```
 
-Use `npm run test:unit` to run the parser checks on their own. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to the executable path to use an existing Chromium installation. Check the real Hira subtitle before release using the local app in your own device's browser.
+Use `npm run test:unit` to run the parser checks on their own. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to the executable path to use an existing Chromium installation.
 
 ### Checks and limitations
 
@@ -74,6 +92,6 @@ Use `npm run test:unit` to run the parser checks on their own. Set `PLAYWRIGHT_C
 
 ### Pages build settings
 
-Use `npm run build` as the build command and `dist/` as the output directory. Vite's relative asset paths support project subpaths, and `dist/.nojekyll` supports serving the bundle directly on GitHub Pages. Publication is a separate manual step.
+Use `npm run build` as the build command and `dist/` as the output directory. Vite's relative asset paths support project subpaths, and `dist/.nojekyll` supports serving the bundle directly on GitHub Pages. The GitHub Actions workflow deploys dist/ from main.
 
 The bundled Vazirmatn font is licensed under the SIL Open Font License. See [the bundled license](public/licenses/vazirmatn.txt).
