@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="بررسی زمان‌بندی و خوانایی زیرنویس فارسی در مرورگر">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/src/styles.css">
+    <title>Hira Subtitle QA | بازبینی زیرنویس فارسی</title>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-brand" viewBox="0 0 24 24">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="3"/>
+        <path d="M6.5 10h3.5m3 0h4.5m-11 4h6m3 0h2"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/>
+        <path d="M13 2v7h7m-8 9v-6m-3 3 3-3 3 3"/>
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24">
+        <path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/>
+        <path d="M13 2v7h7M8 13h8m-8 4h6"/>
+      </symbol>
+      <symbol id="i-report" viewBox="0 0 24 24">
+        <rect x="4" y="5" width="16" height="16" rx="2"/>
+        <rect x="8.5" y="2.5" width="7" height="5" rx="1"/>
+        <path d="M8 12h8m-8 4h5"/>
+      </symbol>
+      <symbol id="i-error" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v4m0 4h.01"/>
+      </symbol>
+      <symbol id="i-warning" viewBox="0 0 24 24">
+        <path d="M10.4 4.8 3 18a1.5 1.5 0 0 0 1.3 2.2h15.4a1.5 1.5 0 0 0 1.3-2.2L13.6 4.8a1.8 1.8 0 0 0-3.2 0Z"/>
+        <path d="M12 10v3m0 4h.01"/>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v5m0-8h.01"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18"/>
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="container header-content">
+        <div class="brand">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg></span>
+          <span lang="en" dir="ltr">Hira <span class="brand-secondary">Subtitle QA</span></span>
+        </div>
+        <span class="local-status">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          پردازش روی دستگاه
+        </span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">بازبینی زیرنویس <span>فارسی</span></h1>
+        <p>زمان‌بندی و خوانایی زیرنویس را پیش از انتشار ویدیو بررسی کنید.</p>
+      </section>
+
+      <div class="workspace">
+        <div class="main-column">
+          <section class="card upload-card" aria-labelledby="upload-title">
+            <div class="section-heading">
+              <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+              <h2 id="upload-title">فایل زیرنویس</h2>
+            </div>
+            <div class="dropzone" id="dropzone">
+              <div class="upload-mark" aria-hidden="true">
+                <svg class="icon"><use href="#i-upload"/></svg>
+              </div>
+              <h3>فایل <bdi lang="en" dir="ltr">SRT</bdi> را اینجا رها کنید</h3>
+              <p>یک فایل زیرنویس با کدگذاری <bdi lang="en" dir="ltr">UTF-8</bdi></p>
+              <div class="file-actions">
+                <input id="file-input" type="file" accept=".srt" hidden>
+                <button type="button" class="button button-primary" id="choose-file">
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+                  انتخاب فایل
+                </button>
+                <button type="button" class="button button-secondary" id="load-sample">
+                  <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+                  باز کردن نمونهٔ ساختگی
+                </button>
+              </div>
+            </div>
+            <p class="notice" id="notice" role="status" aria-atomic="true"></p>
+          </section>
+
+          <section class="card report-card" aria-labelledby="report-title" id="report">
+            <div class="section-heading">
+              <svg class="icon" aria-hidden="true"><use href="#i-report"/></svg>
+              <h2 id="report-title">گزارش بازبینی</h2>
+              <button type="button" class="button button-clear" id="clear-report" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+                پاک کردن گزارش
+              </button>
+            </div>
+            <div class="empty-state" id="empty-state">
+              <p>با باز کردن فایل یا نمونه، نتیجهٔ بررسی کپشن‌ها اینجا نمایش داده می‌شود.</p>
+            </div>
+            <div id="report-content" hidden></div>
+          </section>
+        </div>
+
+        <aside class="side-column" aria-label="راهنما و حریم خصوصی">
+          <section class="card legend-card" aria-labelledby="legend-title">
+            <h2 id="legend-title">راهنمای گزارش</h2>
+            <ul class="legend">
+              <li>
+                <span class="legend-icon error"><svg class="icon" aria-hidden="true"><use href="#i-error"/></svg></span>
+                <div><h3>خطا</h3><p>زمان نامعتبر یا هم‌پوشانی کپشن‌ها</p></div>
+              </li>
+              <li>
+                <span class="legend-icon warning"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg></span>
+                <div><h3>هشدار</h3><p>خط طولانی یا نویسهٔ نامرئی جهت متن</p></div>
+              </li>
+              <li>
+                <span class="legend-icon info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>
+                <div><h3>نکتهٔ بازبینی</h3><p>متن فارسی و لاتین، نویسه‌های عربی یا نیم‌فاصله</p></div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="privacy-card" aria-labelledby="privacy-title">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <div>
+              <h2 id="privacy-title">حریم خصوصی</h2>
+              <p>فایل در حافظهٔ همین تب بررسی می‌شود و جایی ارسال یا ذخیره نمی‌شود.</p>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="container site-footer">
+      <span lang="en" dir="ltr">Hira Subtitle QA</span>
+      <bdi lang="en" dir="ltr">v0.1.0</bdi>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
